@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: #000;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.container {
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at center, #00111a 0%, #000000 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.panel {
+  width: 95%;
+  max-width: 950px;
+  height: 92vh;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 15px;
+  border: 1px solid #00f2ff33;
+  box-shadow: 0 0 40px #00f2ff22;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.header h1 {
+  letter-spacing: 6px;
+  color: #00f2ff;
+  text-shadow: 0 0 15px #00f2ff;
+}
+
+.core {
+  width: 18px;
+  height: 18px;
+  background: #00f2ff;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #00f2ff;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px #00f2ff; }
+  50% { box-shadow: 0 0 30px #00f2ff; }
+  100% { box-shadow: 0 0 10px #00f2ff; }
+}
+
+.chatBox {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.userBubble {
+  align-self: flex-end;
+  background: #001a22;
+  padding: 12px 16px;
+  border-radius: 15px 15px 0 15px;
+  color: #00f2ff;
+  box-shadow: 0 0 12px #00f2ff44;
+  max-width: 70%;
+}
+
+.aiBubble {
+  align-self: flex-start;
+  background: #002c3a;
+  padding: 12px 16px;
+  border-radius: 15px 15px 15px 0;
+  color: #00f2ff;
+  box-shadow: 0 0 14px #00f2ff55;
+  max-width: 70%;
+}
+
+.typing {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.inputArea {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.inputArea input {
+  flex: 1;
+  padding: 12px;
+  background: #000;
+  border: 1px solid #00f2ff55;
+  border-radius: 8px;
+  color: #00f2ff;
+  outline: none;
+}
+
+.inputArea input:focus {
+  border-color: #00f2ff;
+  box-shadow: 0 0 10px #00f2ff;
+}
+
+.inputArea button {
+  padding: 12px 20px;
+  background: #00f2ff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.inputArea button:hover {
+  background: #00c3cc;
+}
+
+@media (max-width: 768px) {
+  .panel {
+    width: 98%;
+    height: 95vh;
+  }
+
+  .userBubble, .aiBubble {
+    max-width: 85%;
+  }
+}
